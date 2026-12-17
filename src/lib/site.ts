@@ -8,6 +8,8 @@ export const site = {
   email: "sugiyarto.semsi@gmail.com",
   // ID form Formspree untuk form tanggapan (https://formspree.io/f/<id>). Bukan data rahasia.
   formspreeId: "mppdjdvb",
+  // Dashboard EWS berjalan di server terpisah (subdomain), dilindungi kata sandi.
+  ewsDashboardUrl: "https://ews.sugiyarto.id",
   location: "Indonesia",
   linkedin: "#",
   github: "#",

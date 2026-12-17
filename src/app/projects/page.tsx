@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
 import { articles } from "@/lib/articles";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Proyek",
@@ -18,6 +19,7 @@ type Project = {
   relatedArticle?: string;
   category: string;
   description: string;
+  dashboard?: { url: string; note: string };
 };
 
 const projects: Project[] = [
@@ -41,6 +43,10 @@ const projects: Project[] = [
     category: "Ekonomi & Kualitas Pertumbuhan",
     description:
       "Sistem early warning untuk membaca kualitas pertumbuhan dan mendeteksi tekanan pada siklus ekonomi, rumah tangga, sektor keuangan, eksternal, dan fiskal.",
+    dashboard: {
+      url: site.ewsDashboardUrl,
+      note: "Akses dengan kata sandi. Riset independen, bukan saran investasi.",
+    },
   },
   {
     title: "Co-operative Compliance & Tax Control Framework",
@@ -67,6 +73,7 @@ export default function ProjectsPage() {
             </p>
             <h2 className="mt-4 text-2xl font-semibold tracking-tight">{project.title}</h2>
             <p className="mt-4 leading-7 text-gray-600">{project.description}</p>
+            {project.dashboard && <DashboardLink {...project.dashboard} />}
             {project.relatedArticle && (
               <RelatedArticleLink slug={project.relatedArticle} />
             )}
@@ -88,5 +95,21 @@ function RelatedArticleLink({ slug }: { slug: string }) {
     >
       Artikel terkait: {article.title} →
     </Link>
+  );
+}
+
+function DashboardLink({ url, note }: { url: string; note: string }) {
+  return (
+    <div className="mt-6">
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+      >
+        Buka dashboard ↗
+      </a>
+      <p className="mt-3 text-xs text-gray-500">🔒 {note}</p>
+    </div>
   );
 }
