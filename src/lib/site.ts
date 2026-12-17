@@ -10,6 +10,9 @@ export const site = {
   formspreeId: "mppdjdvb",
   // Dashboard EWS berjalan di server terpisah (subdomain), dilindungi kata sandi.
   ewsDashboardUrl: "https://ews.sugiyarto.id",
+  // Ubah ke true setelah https://ews.sugiyarto.id benar-benar aktif (DNS ke VPS + halaman login terbuka).
+  // Selama false, website menampilkan "segera tersedia" dan tidak menautkan ke alamat yang belum berfungsi.
+  ewsDashboardLive: false,
   location: "Indonesia",
   linkedin: "#",
   github: "#",

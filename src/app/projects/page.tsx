@@ -101,14 +101,25 @@ function RelatedArticleLink({ slug }: { slug: string }) {
 function DashboardLink({ url, note }: { url: string; note: string }) {
   return (
     <div className="mt-6">
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-      >
-        Buka dashboard ↗
-      </a>
+      <div className="flex flex-wrap items-center gap-3">
+        {site.ewsDashboardLive ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+          >
+            Buka dashboard ↗
+          </a>
+        ) : (
+          <span className="inline-flex items-center rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium text-gray-500">
+            Dashboard segera tersedia
+          </span>
+        )}
+        <Link href="/ews" className="text-sm font-medium text-[var(--accent)] hover:underline">
+          Tentang dashboard →
+        </Link>
+      </div>
       <p className="mt-3 text-xs text-gray-500">🔒 {note}</p>
     </div>
   );
